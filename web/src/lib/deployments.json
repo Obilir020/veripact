@@ -1,0 +1,41 @@
+{
+  "31337": {
+    "network": "localhost",
+    "chainId": 31337,
+    "deployedAt": "2026-12-03T16:57:47.900Z",
+    "contracts": {
+      "PactToken": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "MockUSDC": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+      "JudgeFaucet": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "RealYieldStaking": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+      "VeriPactEscrow": "0x0165878A594ca255338adfa4d48449f69242Eb8F"
+    },
+    "aiOracleSigner": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  },
+  "84532": {
+    "network": "baseSepolia",
+    "chainId": 84532,
+    "deployedAt": null,
+    "contracts": {
+      "PactToken": "0x0000000000000000000000000000000000000000",
+      "MockUSDC": "0x0000000000000000000000000000000000000000",
+      "JudgeFaucet": "0x0000000000000000000000000000000000000000",
+      "RealYieldStaking": "0x0000000000000000000000000000000000000000",
+      "VeriPactEscrow": "0x0000000000000000000000000000000000000000"
+    },
+    "aiOracleSigner": "0x0000000000000000000000000000000000000000"
+  },
+  "421614": {
+    "network": "arbitrumSepolia",
+    "chainId": 421614,
+    "deployedAt": null,
+    "contracts": {
+      "PactToken": "0x0000000000000000000000000000000000000000",
+      "MockUSDC": "0x0000000000000000000000000000000000000000",
+      "JudgeFaucet": "0x0000000000000000000000000000000000000000",
+      "RealYieldStaking": "0x0000000000000000000000000000000000000000",
+      "VeriPactEscrow": "0x0000000000000000000000000000000000000000"
+    },
+    "aiOracleSigner": "0x0000000000000000000000000000000000000000"
+  }
+}

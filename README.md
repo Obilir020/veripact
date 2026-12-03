@@ -1,0 +1,95 @@
+# VeriPact (`$VPACT`) — AI-Verified Onchain Escrow & Real Yield Arbitration
+
+> **Trustless Milestone Settlement for Humans & Autonomous Agents on Base and Arbitrum.**
+
+VeriPact eliminates counterparty risk in Web3 freelance work, OTC agreements, and agent-to-agent commerce. Clients lock **USDC**, **ETH**, or **`$VPACT`** into an immutable smart contract alongside verifiable acceptance criteria (`specHash`). When a provider submits a deliverable, an **EIP-712 AI Oracle** evaluates the artifact against the specification and signs a cryptographic verdict that settles payment automatically—routing **80% of protocol fees** as non-inflationary **Real Yield** to `$VPACT` stakers and **20%** to automated on-chain burn / treasury buybacks.
+
+---
+
+## Key Protocol Features
+
+1. **Cryptographic AI Settlement (`EIP-712 AIVerdict`)**
+   - Powered by Google Gemini (`gemini-4-hydrogen` via `@google/genai` Structured Output) + deterministic rubric fallback.
+   - Evaluates scope completeness, technical quality, and test/security verification, signing an EIP-712 typed payload verified on-chain by `VeriPactEscrow.sol`.
+2. **Non-Inflationary `$VPACT` Tokenomics & Real Yield**
+   - Fixed maximum supply of **100,000,000 `VPACT`** (zero minting capability post-deployment, EIP-2612 gasless `Permit` enabled).
+   - **500 `VPACT` Staked:** Unlocks a **50% protocol fee discount** (`0.50%` instead of `1.00%`).
+   - **1,000 `VPACT` Staked:** Qualifies the holder as an independent **Dispute Juror** and earns multi-asset **Real Yield** (`USDC` + `ETH`) with `1e36` precision accounting (zero 6-decimal USDC truncation).
+   - **Deflationary Burn:** When fees are paid in `$VPACT`, **20%** is permanently burned on-chain inside `_distributeProtocolFee`.
+3. **Decentralized Juror Arbitration & Anti-Sybil Locks**
+   - Either party can escalate a submitted deal to `$VPACT` Juror Arbitration.
+   - Voting locks the juror's staked `$VPACT` until `votingEndsAt` (`StakeLockedByActiveVote`), preventing flash-transfer Sybil double-voting.
+4. **Zero-Stuck-Funds Safety Valves**
+   - `claimExpiredRefund`: 100% fee-free refund if the provider misses the deadline without submitting.
+   - `claimAutoReleaseAfterTimeout`: Protects providers after a 7-day grace window if the client/oracle becomes unresponsive.
+5. **Base Builder Attribution Ready**
+   - Built-in support for `NEXT_PUBLIC_BASE_BUILDER_CODE` (`dataSuffix` in Wagmi/Viem) for verifiable on-chain Base ecosystem attribution.
+
+---
+
+## Repository Structure
+
+```text
+VeriPact/
+├── contracts/                  # Hardhat + Solidity 0.8.24 + OpenZeppelin v5
+│   ├── contracts/
+│   │   ├── PactToken.sol       # Fixed-supply $VPACT ERC-20 + EIP-2612 Permit + Burn tracking
+│   │   ├── RealYieldStaking.sol# Multi-asset (ETH/USDC/VPACT) 1e36 Real Yield & Juror registry
+│   │   ├── VeriPactEscrow.sol  # Core EIP-712 AI Escrow + Dispute Arbitration + Timelocks
+│   │   ├── MockUSDC.sol        # 6-decimal Testnet USDC
+│   │   └── JudgeFaucet.sol     # One-click 2,500 VPACT + 1,000 USDC starter pack for reviewers
+│   ├── scripts/deploy.ts       # Automated multi-chain deploy & frontend manifest sync
+│   └── test/VeriPact.test.ts   # Full security, Permit, Real Yield, Burn & Arbitration test suite
+├── web/                        # Next.js 14 App Router + Tailwind + Wagmi v2 / Viem + Gemini SDK
+│   └── src/
+│       ├── app/api/verify/     # EIP-712 AI Deliverable Auditor endpoint
+│       ├── app/page.tsx        # Bilingual (EN/TR) Dashboard + Instant Zero-Wallet Sandbox
+│       └── lib/                # Typed ABIs, Wagmi multi-chain config & deployment registry
+└── GRANT_PROPOSAL.md           # Ready-to-submit Base, Arbitrum Questbook & Hackathon templates
+```
+
+---
+
+## Quick Start (Local Sandbox & Judge Demo)
+
+### 1. Run Smart Contract Tests
+```bash
+cd contracts
+npm install
+npx hardhat test
+```
+
+### 2. Launch Local Blockchain & Deploy Contracts (Optional Full On-Chain Local Flow)
+```bash
+# Terminal 1: Start local Hardhat EVM node
+cd contracts
+npx hardhat node
+
+# Terminal 2: Deploy all 5 contracts & auto-sync addresses to web/src/lib/deployments.json
+cd contracts
+npm run deploy:local
+```
+
+### 3. Launch Web3 Application & Live AI Sandbox
+```bash
+cd web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+Open `http://localhost:3000` to test the **Zero-Wallet AI Oracle Sandbox** immediately, or connect MetaMask / Coinbase Wallet / Rabby to interact with live smart contracts.
+
+---
+
+## Deploying to Base Sepolia & Arbitrum Sepolia (0 $ Free Testnets)
+
+1. Get free testnet ETH from a Base Sepolia or Arbitrum Sepolia faucet.
+2. Add `DEPLOYER_PRIVATE_KEY` to `contracts/.env`.
+3. Deploy with one command:
+   ```bash
+   cd contracts
+   npm run deploy:base-sepolia
+   # or
+   npm run deploy:arbitrum-sepolia
+   ```
+   Addresses are automatically written to `web/src/lib/deployments.json`!
