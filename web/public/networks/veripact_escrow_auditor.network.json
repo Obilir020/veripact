@@ -1,0 +1,30 @@
+{
+  "name": "veripact_escrow_auditor",
+  "front_man": "escrow_coordinator",
+  "llm_config": {
+    "model_name": "gemini-4-hydrogen"
+  },
+  "tools": [
+    {
+      "name": "verify_eip712_deliverable",
+      "endpoint": "https://veripact-ruby.vercel.app/api/verify",
+      "method": "POST",
+      "description": "Runs rubric evaluation and returns a signed EIP-712 AIVerdict for VeriPactEscrow on Base."
+    }
+  ],
+  "agents": [
+    {
+      "name": "escrow_coordinator",
+      "instructions": "Coordinate incoming milestone verification requests from human clients or peer web agents. Delegate requirement matching to specification_analyzer and security review to security_test_inspector, then synthesize the final score (0-100) and EIP-712 settlement recommendation.",
+      "tools": ["specification_analyzer", "security_test_inspector", "verify_eip712_deliverable"]
+    },
+    {
+      "name": "specification_analyzer",
+      "instructions": "Compare the locked escrow specification criteria (specHash) against the submitted deliverable artifact and score scope completeness from 0 to 100."
+    },
+    {
+      "name": "security_test_inspector",
+      "instructions": "Inspect submitted code, pull requests, and verification logs for unit test assertions, edge-case coverage, and replay/reentrancy safety."
+    }
+  ]
+}

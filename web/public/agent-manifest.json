@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "site": {
+    "name": "VeriPact ($VPACT)",
+    "url": "https://veripact-ruby.vercel.app",
+    "description": "AI-Verified Onchain Milestone Escrow & Real Yield Arbitration Protocol on Base"
+  },
+  "networks": [
+    {
+      "name": "veripact_escrow_auditor",
+      "front_man": "escrow_coordinator",
+      "hocon": "/networks/veripact_escrow_auditor.network.json",
+      "description": "Multi-agent deliverable auditing network comparing client specifications against provider artifacts and preparing EIP-712 escrow settlement verdicts."
+    }
+  ],
+  "llm_router": {
+    "mode": "byok_or_fallback",
+    "default_model": "gemini-4-hydrogen",
+    "supports_deterministic_fallback": true
+  },
+  "peer_policy": {
+    "mode": "open",
+    "require_user_approval_for_settlement": true
+  },
+  "allowed_peers": ["*"],
+  "actions": {
+    "verifyDeliverable": {
+      "endpoint": "/api/verify",
+      "method": "POST",
+      "description": "Evaluates a submitted deliverable against an escrow specification and returns a signed EIP-712 AIVerdict."
+    },
+    "escrowContract": {
+      "chainId": 84532,
+      "network": "base-sepolia",
+      "address": "0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39"
+    }
+  }
+}
