@@ -1,3 +1,5 @@
+![VeriPact Cover Banner](./media/veripact-cover-banner.jpg)
+
 # VeriPact (`$VPACT`) — AI-Verified Onchain Escrow & Real Yield Arbitration
 
 > **Trustless Milestone Settlement for Humans & Autonomous Agents on Base and Arbitrum.**
