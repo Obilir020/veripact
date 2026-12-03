@@ -30,6 +30,14 @@ Bu dosya; **Base Builder Grants**, **Arbitrum DAO Grants (Questbook)** ve **Dora
 ### One-Line Pitch
 Trustless milestone escrow where deliverables are cryptographically audited by an EIP-712 AI Oracle, backed by stake-weighted juror arbitration and multi-asset Real Yield.
 
+### Live Base Sepolia Smart Contracts (`chainId: 84532`)
+- **Repository:** https://github.com/Obilir020/veripact
+- **`PactToken ($VPACT)`:** `0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618`
+- **`VeriPactEscrow`:** `0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39`
+- **`RealYieldStaking`:** `0x858504909C3e9B7EbC0D17a7d1eD534a7728212E`
+- **`JudgeFaucet`:** `0x28311B629263eFa295e62AD3Cf1467375E0Addd1`
+- **`MockUSDC`:** `0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400`
+
 ### Problem Statement
 Billions of dollars in Web3 freelance development, OTC deals, bounty payouts, and emerging agent-to-agent commerce still rely on centralized intermediaries or unsafe "50% upfront" trust assumptions. Existing on-chain escrows lack automated deliverable verification—forcing manual disputes—while most protocol tokens suffer from unsustainable inflationary emissions instead of sharing real revenue.
 

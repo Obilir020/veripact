@@ -1,0 +1,13 @@
+{
+  "network": "baseSepolia",
+  "chainId": 84532,
+  "deployedAt": "2026-12-03T17:20:58.342Z",
+  "contracts": {
+    "PactToken": "0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618",
+    "MockUSDC": "0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400",
+    "JudgeFaucet": "0x28311B629263eFa295e62AD3Cf1467375E0Addd1",
+    "RealYieldStaking": "0x858504909C3e9B7EbC0D17a7d1eD534a7728212E",
+    "VeriPactEscrow": "0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39"
+  },
+  "aiOracleSigner": "0x757A0867060300fF0b48805A79e875Fd5c11cA8f"
+}

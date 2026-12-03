@@ -6,6 +6,18 @@ VeriPact eliminates counterparty risk in Web3 freelance work, OTC agreements, an
 
 ---
 
+## Live Deployment — Base Sepolia (`chainId: 84532`)
+
+| Contract | Address | Explorer |
+| :--- | :--- | :--- |
+| **`PactToken ($VPACT)`** | `0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618` | [View on Basescan](https://sepolia.basescan.org/address/0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618) |
+| **`VeriPactEscrow`** | `0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39` | [View on Basescan](https://sepolia.basescan.org/address/0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39) |
+| **`RealYieldStaking`** | `0x858504909C3e9B7EbC0D17a7d1eD534a7728212E` | [View on Basescan](https://sepolia.basescan.org/address/0x858504909C3e9B7EbC0D17a7d1eD534a7728212E) |
+| **`JudgeFaucet`** | `0x28311B629263eFa295e62AD3Cf1467375E0Addd1` | [View on Basescan](https://sepolia.basescan.org/address/0x28311B629263eFa295e62AD3Cf1467375E0Addd1) |
+| **`MockUSDC (Testnet)`** | `0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400` | [View on Basescan](https://sepolia.basescan.org/address/0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400) |
+
+---
+
 ## Key Protocol Features
 
 1. **Cryptographic AI Settlement (`EIP-712 AIVerdict`)**
