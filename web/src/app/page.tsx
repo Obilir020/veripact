@@ -149,7 +149,7 @@ function shortAddr(addr?: string) {
 }
 
 export default function VeriPactApp() {
-  const [lang, setLang] = useState<Lang>("tr");
+  const [lang, setLang] = useState<Lang>("en");
   const [activeTab, setActiveTab] = useState<TabKey>("sandbox");
   const [txStatus, setTxStatus] = useState<string | null>(null);
   const [txError, setTxError] = useState<string | null>(null);
