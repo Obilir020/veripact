@@ -39,10 +39,24 @@ function runDeterministicRubric(
   | "oracleAddress"
   | "engineMode"
 > {
+  const stopWords = new Set([
+    "deliver",
+    "build",
+    "create",
+    "implement",
+    "with",
+    "from",
+    "that",
+    "this",
+    "covering",
+    "valid",
+    "module",
+    "exporting",
+  ]);
   const specWords = specification
     .toLowerCase()
     .split(/[^a-z0-9çğıöşü]+/)
-    .filter((w) => w.length >= 4);
+    .filter((w) => w.length >= 4 && !stopWords.has(w));
   const uniqueSpecTerms = Array.from(new Set(specWords)).slice(0, 20);
   const delivLower = deliverable.toLowerCase();
 
@@ -53,22 +67,20 @@ function runDeterministicRubric(
       : 0.75;
 
   const hasCodeOrLink =
-    /https?:\/\/|github\.com|function\s+|contract\s+|export\s+|const\s+|test|ipfs:\/\//i.test(
+    /https?:\/\/|github\.com|function\s+|contract\s+|export\s+|const\s+|ipfs:\/\//i.test(
       deliverable
     );
   const hasTestsOrValidation =
-    /test|expect\(|assert|verified|audit|unit|coverage|passed|doğrulandı/i.test(
-      deliverable
-    );
-  const isSubstantial = deliverable.trim().length >= 80;
+    /expect\(|assert\(|passed|verified|coverage|doğrulandı/i.test(deliverable);
+  const isSubstantial = deliverable.trim().length >= 140;
 
   const completeness = Math.min(
     98,
-    Math.round(45 + coverageRatio * 40 + (isSubstantial ? 13 : 0))
+    Math.round(56 + coverageRatio * 30 + (isSubstantial ? 12 : 0))
   );
   const technicalQuality = Math.min(
     97,
-    Math.round(50 + (hasCodeOrLink ? 32 : 8) + coverageRatio * 15)
+    Math.round(54 + (hasCodeOrLink ? 31 : 6) + coverageRatio * 12)
   );
   const securityAndEdgeCases = Math.min(
     96,

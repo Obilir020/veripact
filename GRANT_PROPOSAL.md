@@ -31,6 +31,7 @@ Bu dosya; **Base Builder Grants**, **Arbitrum DAO Grants (Questbook)** ve **Dora
 Trustless milestone escrow where deliverables are cryptographically audited by an EIP-712 AI Oracle, backed by stake-weighted juror arbitration and multi-asset Real Yield.
 
 ### Live Base Sepolia Smart Contracts (`chainId: 84532`)
+- **Live Web3 Application (dApp):** https://veripact-ruby.vercel.app
 - **Repository:** https://github.com/Obilir020/veripact
 - **`PactToken ($VPACT)`:** `0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618`
 - **`VeriPactEscrow`:** `0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39`

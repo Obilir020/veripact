@@ -8,6 +8,9 @@ VeriPact eliminates counterparty risk in Web3 freelance work, OTC agreements, an
 
 ## Live Deployment — Base Sepolia (`chainId: 84532`)
 
+- **Live Web3 dApp & AI Sandbox:** https://veripact-ruby.vercel.app
+- **GitHub Repository:** https://github.com/Obilir020/veripact
+
 | Contract | Address | Explorer |
 | :--- | :--- | :--- |
 | **`PactToken ($VPACT)`** | `0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618` | [View on Basescan](https://sepolia.basescan.org/address/0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618) |
