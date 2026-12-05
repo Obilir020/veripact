@@ -1,0 +1,25 @@
+{
+  "deployedAt": "2026-12-05T09:42:53.000Z",
+  "originChain": "baseSepolia (84532)",
+  "reactiveChain": "lasna (5318007)",
+  "destinationChain": "baseSepolia (84532)",
+  "contracts": {
+    "VeriPactEscrow_BaseSepolia": "0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39",
+    "VeriPactReactiveMonitor_Lasna": "0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400",
+    "VeriPactCallbackReceiver_BaseSepolia": "0x534ff5D2b300C8b952143339db6e0A7170443578",
+    "BaseCallbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+    "ReactiveOmniSystemContract": "0x8888888888888888888888888888888888888888"
+  },
+  "proofTransactions": {
+    "lasnaMonitorDeployTx": "0xac9852aa89f7d74bcf3864fa41784e9a3c28d95f4e9ff04e74a36905759a73dc",
+    "lasnaSetCallbackTx": "0xfc7d61c71d87ff03982de4d050f9183160093c03fbe15f282c170741adfd04b2",
+    "originDeliverableSubmittedTx_BaseSepolia": "0x13baaff1fda2b1bc4a552c01e7f8e271c25f4c92462da589f275f079de5d4d2d",
+    "reactiveExecutionTx_Lasna": "0x52624f39d746915783519e21a02988907a142b5a311b021a3cf5fc485f7cb541",
+    "destinationCallbackTx_BaseSepolia": "0xf9b79c081f242957f7ae2be7e5e00e59f940bc6204260b7f13d9f95128dc5429"
+  },
+  "measuredLatency": {
+    "postConfirmLoopMs": 2373,
+    "totalBroadcastToCallbackMs": 8821,
+    "onchainTimestampDeltaSeconds": 1
+  }
+}

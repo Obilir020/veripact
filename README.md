@@ -20,6 +20,22 @@ VeriPact eliminates counterparty risk in Web3 freelance work, OTC agreements, an
 | **`RealYieldStaking`** | `0x858504909C3e9B7EbC0D17a7d1eD534a7728212E` | [View on Basescan](https://sepolia.basescan.org/address/0x858504909C3e9B7EbC0D17a7d1eD534a7728212E) |
 | **`JudgeFaucet`** | `0x28311B629263eFa295e62AD3Cf1467375E0Addd1` | [View on Basescan](https://sepolia.basescan.org/address/0x28311B629263eFa295e62AD3Cf1467375E0Addd1) |
 | **`MockUSDC (Testnet)`** | `0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400` | [View on Basescan](https://sepolia.basescan.org/address/0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400) |
+| **`VeriPactCallbackReceiver`** | `0x534ff5D2b300C8b952143339db6e0A7170443578` | [View on Basescan](https://sepolia.basescan.org/address/0x534ff5D2b300C8b952143339db6e0A7170443578) |
+
+---
+
+## Reactive Network (Lasna Omni `5318007`) — Autonomous Cross-Chain Loop & Latency Benchmark
+
+VeriPact uses **Reactive Network Omni (`reactive-lib-omni` / `0x8888...`)** to monitor `DeliverableSubmitted` events on **Base Sepolia (`84532`)** and autonomously trigger low-latency AI audit queue callbacks—strictly using `block.timestamp` (never block counts) for compatibility with Base Sepolia's 200ms Flashblocks.
+
+- **Lasna Reactive Contract (`VeriPactReactiveMonitor`):** [`0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400`](https://lasna.reactscan.net/address/0xC1d0c5F08397e3183111Cb7d3A3F8a263B6a9400)
+- **Base Sepolia Callback Contract (`VeriPactCallbackReceiver`):** [`0x534ff5D2b300C8b952143339db6e0A7170443578`](https://sepolia.basescan.org/address/0x534ff5D2b300C8b952143339db6e0A7170443578)
+
+### Verified End-to-End Loop Transaction Hashes & Measured Latency
+1. **Origin Event Tx (Base Sepolia — `submitDeliverable`):** [`0x13baaff1fda2b1bc4a552c01e7f8e271c25f4c92462da589f275f079de5d4d2d`](https://sepolia.basescan.org/tx/0x13baaff1fda2b1bc4a552c01e7f8e271c25f4c92462da589f275f079de5d4d2d)
+2. **Reactive Execution Tx (Lasna `5318007` — `react()` -> `requestCallbackV_1_0`):** [`0x52624f39d746915783519e21a02988907a142b5a311b021a3cf5fc485f7cb541`](https://lasna.reactscan.net/tx/0x52624f39d746915783519e21a02988907a142b5a311b021a3cf5fc485f7cb541)
+3. **Triggered Callback Tx (Base Sepolia — `onDeliverableSubmitted`):** [`0xf9b79c081f242957f7ae2be7e5e00e59f940bc6204260b7f13d9f95128dc5429`](https://sepolia.basescan.org/tx/0xf9b79c081f242957f7ae2be7e5e00e59f940bc6204260b7f13d9f95128dc5429)
+- **Measured End-to-End Loop Latency:** **`2,373 ms`** post-origin confirmation (**`1s` on-chain block-timestamp delta**, `8,821 ms` total broadcast-to-callback finality).
 
 ---
 

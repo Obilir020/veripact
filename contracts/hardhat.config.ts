@@ -10,15 +10,23 @@ const DEPLOYER_PRIVATE_KEY =
 
 const config: HardhatUserConfig = {
   solidity: {
-    version: "0.8.24",
-    settings: {
-      evmVersion: "cancun",
-      viaIR: true,
-      optimizer: {
-        enabled: true,
-        runs: 200,
+    compilers: [
+      {
+        version: "0.8.24",
+        settings: {
+          evmVersion: "cancun",
+          viaIR: true,
+          optimizer: { enabled: true, runs: 200 },
+        },
       },
-    },
+      {
+        version: "0.8.29",
+        settings: {
+          evmVersion: "cancun",
+          optimizer: { enabled: true, runs: 1 },
+        },
+      },
+    ],
   },
   networks: {
     hardhat: {
@@ -38,6 +46,16 @@ const config: HardhatUserConfig = {
         process.env.ARBITRUM_SEPOLIA_RPC_URL ||
         "https://sepolia-rollup.arbitrum.io/rpc",
       chainId: 421614,
+      accounts: [DEPLOYER_PRIVATE_KEY],
+    },
+    lasna: {
+      url: process.env.LASNA_RPC_URL || "https://lasna-rpc.rnk.dev/",
+      chainId: 5318007,
+      accounts: [DEPLOYER_PRIVATE_KEY],
+    },
+    aevumTestnet: {
+      url: process.env.AEVUM_RPC_URL || "https://rpc-test.qday.info",
+      chainId: 44005,
       accounts: [DEPLOYER_PRIVATE_KEY],
     },
     base: {
