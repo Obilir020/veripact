@@ -32,6 +32,7 @@ Trustless milestone escrow where deliverables are cryptographically audited by a
 
 ### Live Base Sepolia Smart Contracts (`chainId: 84532`)
 - **Live Web3 Application (dApp):** https://veripact-ruby.vercel.app
+- **Base Builder Code (ERC-8021):** `bc_92rmymio` (Wallet: `0x0f9FD85baE9730fc54ca07412077C812155C70D5`, Verified Tx: `0x2c9e79abcd62ebf9a7649d96d5fade8842e2857786caad5ea8ba5231c2fc66ec`)
 - **Repository:** https://github.com/Obilir020/veripact
 - **`PactToken ($VPACT)`:** `0xD9BA6C5de8f7f3115D26D53E4c7Bb407c9968618`
 - **`VeriPactEscrow`:** `0x2c913EB39ab4631953cACa5434D0c6DA4BF35E39`

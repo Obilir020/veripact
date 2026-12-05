@@ -2,17 +2,15 @@ import { http, createConfig, injected } from "wagmi";
 import { baseSepolia, arbitrumSepolia, hardhat, base, arbitrum } from "wagmi/chains";
 import { Hex } from "viem";
 
-const builderCodeSuffix = process.env.NEXT_PUBLIC_BASE_BUILDER_CODE as
-  | Hex
-  | undefined;
+export const DEFAULT_BASE_BUILDER_CODE = "bc_92rmymio";
+export const BASE_BUILDER_SUFFIX: Hex =
+  (process.env.NEXT_PUBLIC_BASE_BUILDER_CODE as Hex | undefined) ||
+  "0x62635f3932726d796d696f0b0080218021802180218021802180218021";
 
 export const wagmiConfig = createConfig({
   chains: [baseSepolia, arbitrumSepolia, hardhat, base, arbitrum],
   connectors: [injected()],
-  dataSuffix:
-    builderCodeSuffix && builderCodeSuffix.startsWith("0x")
-      ? builderCodeSuffix
-      : undefined,
+  dataSuffix: BASE_BUILDER_SUFFIX,
   transports: {
     [baseSepolia.id]: http("https://sepolia.base.org"),
     [arbitrumSepolia.id]: http("https://sepolia-rollup.arbitrum.io/rpc"),
